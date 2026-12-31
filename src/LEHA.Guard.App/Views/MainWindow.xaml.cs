@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -144,7 +144,7 @@ public partial class MainWindow : Window
         if (_coordinator.SessionStartedUtc.HasValue)
         {
             TimeSpan elapsed = DateTimeOffset.UtcNow - _coordinator.SessionStartedUtc.Value;
-            SessionDurationText.Text = $"Session: {elapsed:hh\:mm\:ss}";
+            SessionDurationText.Text = $"Session: {elapsed:hh\\:mm\\:ss}";
         }
         else
         {
@@ -276,7 +276,7 @@ public partial class MainWindow : Window
         var activeAlerts = new List<string>();
         if (s.EnableTelegramAlerts) activeAlerts.Add("Telegram");
         if (s.EnableWebhookAlerts) activeAlerts.Add("Webhook");
-        AlertStatusText.Text = activeAlerts.Count > 0 ? $"Alerts: {string.Join(" • ", activeAlerts)}" : "Alerts: Local Only";
+        AlertStatusText.Text = activeAlerts.Count > 0 ? $"Alerts: {string.Join(" â€¢ ", activeAlerts)}" : "Alerts: Local Only";
     }
 
     private async void ScanCamerasAsync()
@@ -361,7 +361,7 @@ public partial class MainWindow : Window
         string lastChecked = s.LastUpdateCheckUtc.HasValue
             ? s.LastUpdateCheckUtc.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
             : "Never";
-        UpdateMetaText.Text = $"Current: v{AppVersion.VersionName} (Build {AppVersion.VersionCode}) • Last Checked: {lastChecked}";
+        UpdateMetaText.Text = $"Current: v{AppVersion.VersionName} (Build {AppVersion.VersionCode}) â€¢ Last Checked: {lastChecked}";
     }
 
     private void OnPrimaryActionClick(object sender, RoutedEventArgs e) => ActivateMode(_selectedMode);
@@ -666,3 +666,4 @@ public partial class MainWindow : Window
         ((App)System.Windows.Application.Current).ExitApplication();
     }
 }
+
