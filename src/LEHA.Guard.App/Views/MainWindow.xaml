@@ -1,0 +1,487 @@
+<Window x:Class="LEHA.Guard.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:LEHA.Guard.App.Controls"
+        Title="LEHA Guard"
+        Width="1060" Height="740" MinWidth="920" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        Closing="OnMainWindowClosing">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="64"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- Header Navigation Bar -->
+    <Border Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="0,0,0,1" Padding="24,0">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <controls:BrandShieldMark Width="30" Height="30" Margin="0,0,12,0"/>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="LEHA GUARD" FontSize="15" FontWeight="SemiBold"/>
+            <TextBlock Text="Stay Awake. Stay Guarded." FontSize="11" Foreground="{DynamicResource AccentGoldBrush}"/>
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Button x:Name="NavOverviewBtn" Content="Overview" Style="{StaticResource SubtleOutlineButton}" Margin="4,0" Click="OnNavOverview"/>
+          <Button x:Name="NavHistoryBtn" Content="History" Style="{StaticResource SubtleOutlineButton}" Margin="4,0" Click="OnNavHistory"/>
+          <Button x:Name="NavSettingsBtn" Content="Settings" Style="{StaticResource SubtleOutlineButton}" Margin="4,0" Click="OnNavSettings"/>
+          <Button Content="About" Style="{StaticResource SubtleOutlineButton}" Margin="4,0" Click="OnOpenAbout"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="ThemeToggleBtn" Content="Dark • Light" Style="{StaticResource SubtleOutlineButton}" Click="OnToggleTheme"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- OVERVIEW VIEW -->
+    <ScrollViewer x:Name="OverviewPanel" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="28,24">
+      <StackPanel MaxWidth="980">
+        <!-- Status Hero Card -->
+        <Border Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="28" Margin="0,0,0,20">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <Ellipse x:Name="HeroStatusDot" Width="9" Height="9" Fill="{DynamicResource StatusSafeBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock x:Name="HeroStateBadge" Text="STANDBY" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentGoldBrush}"/>
+              </StackPanel>
+              <TextBlock x:Name="HeroHeadline" Text="Workstation Ready for Protection" FontSize="26" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <TextBlock x:Name="HeroSubline" Text="Workload-Safe • Background AI, automation, and network sessions stay uninterrupted." FontSize="13.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,16"/>
+
+              <StackPanel Orientation="Horizontal">
+                <Border Background="{DynamicResource BgElevatedBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="12,6" Margin="0,0,10,0">
+                  <TextBlock x:Name="SessionDurationText" Text="Session: 00:00:00" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                </Border>
+                <Border Background="{DynamicResource BgElevatedBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="12,6" Margin="0,0,10,0">
+                  <TextBlock x:Name="CameraStatusText" Text="Camera: Checking..." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                </Border>
+                <Border Background="{DynamicResource BgElevatedBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="12,6">
+                  <TextBlock x:Name="AlertStatusText" Text="Alerts: Local Only" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                </Border>
+              </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="24,0,0,0" Width="250">
+              <Button x:Name="PrimaryActionButton" Content="ENABLE PROTECTION" Style="{StaticResource PrimaryGoldButton}"
+                      Height="54" FontSize="14" Click="OnPrimaryActionClick"/>
+              <TextBlock x:Name="HotkeyHintText" Text="Hotkey: Ctrl + Shift + L" FontSize="11.5"
+                         Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- Operating Mode Selector -->
+        <Grid Margin="0,0,0,20">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+
+          <Border x:Name="ModeGuardCard" Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource AccentGoldBrush}" BorderThickness="1" Padding="18" Margin="0,0,10,0" Cursor="Hand" MouseLeftButtonUp="OnSelectGuardMode">
+            <StackPanel>
+              <TextBlock Text="MODE A • DEFAULT" FontSize="11" Foreground="{DynamicResource AccentGoldBrush}" FontWeight="SemiBold"/>
+              <TextBlock Text="Guard Mode" FontSize="16" FontWeight="SemiBold" Margin="0,4,0,4"/>
+              <TextBlock Text="Multi-monitor fake-lock overlay, keep-awake power request, and silent intrusion capture." FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"/>
+            </StackPanel>
+          </Border>
+
+          <Border x:Name="ModeAwakeCard" Grid.Column="1" Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="18" Margin="5,0,5,0" Cursor="Hand" MouseLeftButtonUp="OnSelectAwakeMode">
+            <StackPanel>
+              <TextBlock Text="MODE B • DESK ACTIVE" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+              <TextBlock Text="Awake Mode" FontSize="16" FontWeight="SemiBold" Margin="0,4,0,4"/>
+              <TextBlock Text="Keep-awake only with usable desktop, minimal tray status, and optional idle dimming." FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"/>
+            </StackPanel>
+          </Border>
+
+          <Border x:Name="ModeDarkCard" Grid.Column="2" Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="18" Margin="10,0,0,0" Cursor="Hand" MouseLeftButtonUp="OnSelectDarkMode">
+            <StackPanel>
+              <TextBlock Text="MODE C • DISPLAY OFF" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+              <TextBlock Text="Dark Mode" FontSize="16" FontWeight="SemiBold" Margin="0,4,0,4"/>
+              <TextBlock Text="Powers off displays while workloads run. Any input wakes directly into Guard Mode." FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <!-- Today's Statistics -->
+        <Grid Margin="0,0,0,20">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <Border Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="18" Margin="0,0,10,0">
+            <StackPanel>
+              <TextBlock Text="PROTECTED TIME TODAY" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+              <TextBlock x:Name="StatProtectedTime" Text="00:00:00" FontSize="26" FontWeight="SemiBold" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="18" Margin="5,0,5,0">
+            <StackPanel>
+              <TextBlock Text="INTRUSION EVENTS TODAY" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+              <TextBlock x:Name="StatIntrusions" Text="0" FontSize="26" FontWeight="SemiBold" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="2" Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="18" Margin="10,0,0,0">
+            <StackPanel>
+              <TextBlock Text="EVIDENCE CAPTURES TODAY" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"/>
+              <TextBlock x:Name="StatCaptures" Text="0" FontSize="26" FontWeight="SemiBold" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <!-- Recent Evidence Thumbnails -->
+        <Border Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="20">
+          <StackPanel>
+            <Grid Margin="0,0,0,12">
+              <TextBlock Text="RECENT EVIDENCE" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentGoldBrush}" VerticalAlignment="Center"/>
+              <Button Content="Open Full History" Style="{StaticResource SubtleOutlineButton}" HorizontalAlignment="Right" Click="OnNavHistory"/>
+            </Grid>
+            <ListBox x:Name="RecentEvidenceList" Background="Transparent" BorderThickness="0" MaxHeight="220"
+                     MouseDoubleClick="OnRecentEvidenceDoubleClick">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="72"/>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="60" Height="42" Background="#090B0E" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1">
+                      <Image Source="{Binding PrimaryThumbnailPath}" Stretch="UniformToFill"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding TriggerType}" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                      <TextBlock Text="{Binding Details}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" VerticalAlignment="Center" FontSize="11.5" Foreground="{DynamicResource AccentGoldBrush}"
+                               Text="{Binding TimestampUtc, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss} UTC'}"/>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="RecentEmptyText" Text="No intrusion events recorded yet." FontSize="12.5"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,8,0,0" Visibility="Collapsed"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- HISTORY VIEW -->
+    <Grid x:Name="HistoryPanel" Grid.Row="1" Margin="28,24" Visibility="Collapsed">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+
+      <Grid Margin="0,0,0,16">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="EVIDENCE HISTORY" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,18,0"/>
+          <ComboBox x:Name="HistoryFilterCombo" Width="190" Height="32" SelectionChanged="OnHistoryFilterChanged">
+            <ComboBoxItem Content="All" IsSelected="True"/>
+            <ComboBoxItem Content="Mouse Activity"/>
+            <ComboBoxItem Content="Keyboard Input"/>
+            <ComboBoxItem Content="Incorrect PIN"/>
+            <ComboBoxItem Content="Webcam Motion"/>
+            <ComboBoxItem Content="USB Device Change"/>
+            <ComboBoxItem Content="Power or Lid Event"/>
+          </ComboBox>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Content="Inspect" Style="{StaticResource SubtleOutlineButton}" Margin="0,0,8,0" Click="OnInspectHistoryItem"/>
+          <Button Content="Open Folder" Style="{StaticResource SubtleOutlineButton}" Margin="0,0,8,0" Click="OnOpenEvidenceFolder"/>
+          <Button Content="Export CSV" Style="{StaticResource SubtleOutlineButton}" Margin="0,0,8,0" Click="OnExportHistoryCsv"/>
+          <Button Content="Delete" Style="{StaticResource SubtleOutlineButton}" Click="OnDeleteHistoryItem"/>
+        </StackPanel>
+      </Grid>
+
+      <ListView x:Name="HistoryListView" Grid.Row="1" Background="{DynamicResource BgSurfaceBrush}"
+                BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1"
+                Foreground="{DynamicResource TextPrimaryBrush}" MouseDoubleClick="OnInspectHistoryItem">
+        <ListView.View>
+          <GridView>
+            <GridViewColumn Header="Timestamp (UTC)" Width="165" DisplayMemberBinding="{Binding TimestampUtc, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss}'}"/>
+            <GridViewColumn Header="Trigger" Width="150" DisplayMemberBinding="{Binding TriggerType}"/>
+            <GridViewColumn Header="Details" Width="280" DisplayMemberBinding="{Binding Details}"/>
+            <GridViewColumn Header="Device State" Width="210" DisplayMemberBinding="{Binding DeviceState}"/>
+            <GridViewColumn Header="Photos" Width="65" DisplayMemberBinding="{Binding PhotoPaths.Count}"/>
+            <GridViewColumn Header="Alert" Width="65" DisplayMemberBinding="{Binding AlertSent}"/>
+          </GridView>
+        </ListView.View>
+      </ListView>
+    </Grid>
+
+    <!-- SETTINGS VIEW (Single well-structured page) -->
+    <ScrollViewer x:Name="SettingsPanel" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="28,24" Visibility="Collapsed">
+      <StackPanel MaxWidth="920">
+        <Grid Margin="0,0,0,18">
+          <StackPanel>
+            <TextBlock Text="SETTINGS" FontSize="20" FontWeight="SemiBold"/>
+            <TextBlock x:Name="StorageModeBadge" Text="Storage Mode: Standard AppData" FontSize="12" Foreground="{DynamicResource AccentGoldBrush}" Margin="0,4,0,0"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button Content="Export Settings" Style="{StaticResource SubtleOutlineButton}" Margin="0,0,8,0" Click="OnExportSettings"/>
+            <Button Content="Import Settings" Style="{StaticResource SubtleOutlineButton}" Margin="0,0,8,0" Click="OnImportSettings"/>
+            <Button Content="Save Settings" Style="{StaticResource PrimaryGoldButton}" Padding="20,10" Click="OnSaveSettings"/>
+          </StackPanel>
+        </Grid>
+
+        <!-- Section 1: Security & Activation -->
+        <Border Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="20" Margin="0,0,0,16">
+          <StackPanel>
+            <TextBlock Text="SECURITY &amp; ACTIVATION" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentGoldBrush}" Margin="0,0,0,12"/>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Protection PIN (4 to 12 chars)" VerticalAlignment="Center"/>
+              <PasswordBox x:Name="NewPinBox" Grid.Column="1" Height="32" MaxLength="12" Margin="0,0,10,0"/>
+              <Button Grid.Column="2" Content="Set PIN" Style="{StaticResource SubtleOutlineButton}" Click="OnSetPinClick"/>
+            </Grid>
+            <TextBlock x:Name="PinStatusText" Text="PIN status: Not configured" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="220,0,0,12"/>
+
+            <CheckBox x:Name="ChkWindowsHello" Content="Allow Windows Hello verification on the overlay" Margin="0,0,0,12"/>
+
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Global Activation Hotkey" VerticalAlignment="Center"/>
+              <TextBox x:Name="HotkeyRecorderBox" Grid.Column="1" Height="32" IsReadOnly="True" VerticalContentAlignment="Center" Padding="8,0"
+                       PreviewKeyDown="OnHotkeyRecorderKeyDown"/>
+              <TextBlock Grid.Column="2" Text="Click box and press modifier + key" VerticalAlignment="Center" Margin="12,0,0,0" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+            </Grid>
+
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Grace Period (seconds)" VerticalAlignment="Center"/>
+              <TextBox x:Name="TxtGraceSeconds" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Padding="8,0"/>
+              <CheckBox x:Name="ChkIdleAutoActivate" Grid.Column="2" Content="Auto-activate Guard Mode after idle minutes:" VerticalAlignment="Center" Margin="18,0,0,0"/>
+            </Grid>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="120"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Idle Auto-Activation (min)" VerticalAlignment="Center"/>
+              <TextBox x:Name="TxtIdleMinutes" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Padding="8,0"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Section 2: Overlay & Display -->
+        <Border Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="20" Margin="0,0,0,16">
+          <StackPanel>
+            <TextBlock Text="OVERLAY &amp; DISPLAY" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentGoldBrush}" Margin="0,0,0,12"/>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Overlay Theme" VerticalAlignment="Center"/>
+              <ComboBox x:Name="OverlayThemeCombo" Grid.Column="1" Height="30">
+                <ComboBoxItem Content="Obsidian Black"/>
+                <ComboBoxItem Content="Minimal Clock"/>
+                <ComboBoxItem Content="Custom Image"/>
+                <ComboBoxItem Content="Glass Dark"/>
+              </ComboBox>
+              <CheckBox x:Name="ChkCoverAllMonitors" Grid.Column="2" Content="Cover all connected displays" VerticalAlignment="Center" Margin="18,0,0,0"/>
+            </Grid>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Custom Overlay Image" VerticalAlignment="Center"/>
+              <TextBox x:Name="TxtCustomImage" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Padding="8,0" Margin="0,0,10,0"/>
+              <Button Grid.Column="2" Content="Browse" Style="{StaticResource SubtleOutlineButton}" Click="OnBrowseCustomImage"/>
+            </Grid>
+            <StackPanel Orientation="Horizontal">
+              <CheckBox x:Name="ChkDimAwake" Content="Dim display in Awake Mode after idle minutes:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+              <TextBox x:Name="TxtDimMinutes" Width="70" Height="28" VerticalContentAlignment="Center" Padding="6,0"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Section 3: Camera, Motion & Triggers -->
+        <Border Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="20" Margin="0,0,0,16">
+          <StackPanel>
+            <TextBlock Text="CAMERA, MOTION &amp; INTRUSION TRIGGERS" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentGoldBrush}" Margin="0,0,0,12"/>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Camera Device" VerticalAlignment="Center"/>
+              <ComboBox x:Name="CameraCombo" Grid.Column="1" Height="30" Margin="0,0,10,0"/>
+              <Button Grid.Column="2" Content="Scan Cameras" Style="{StaticResource SubtleOutlineButton}" Click="OnScanCameras"/>
+            </Grid>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Capture Resolution" VerticalAlignment="Center"/>
+              <ComboBox x:Name="ResolutionCombo" Grid.Column="1" Height="30">
+                <ComboBoxItem Content="1280 x 720"/>
+                <ComboBoxItem Content="1920 x 1080"/>
+                <ComboBoxItem Content="640 x 480"/>
+              </ComboBox>
+              <CheckBox x:Name="ChkMicAudio" Grid.Column="2" Content="Record microphone audio (disabled by default)" VerticalAlignment="Center" Margin="18,0,0,0"/>
+            </Grid>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="90"/>
+                <ColumnDefinition Width="180"/>
+                <ColumnDefinition Width="90"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Burst Photos • Video Sec" VerticalAlignment="Center"/>
+              <TextBox x:Name="TxtBurstCount" Grid.Column="1" Height="30" Margin="0,0,12,0" VerticalContentAlignment="Center" Padding="6,0"/>
+              <TextBlock Grid.Column="2" Text="Video Duration • Max Sec" VerticalAlignment="Center"/>
+              <StackPanel Grid.Column="3" Orientation="Horizontal">
+                <TextBox x:Name="TxtVideoSeconds" Width="42" Height="30" Margin="0,0,6,0" VerticalContentAlignment="Center" Padding="4,0"/>
+                <TextBox x:Name="TxtMaxVideoSeconds" Width="42" Height="30" VerticalContentAlignment="Center" Padding="4,0"/>
+              </StackPanel>
+            </Grid>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Webcam Motion Sensitivity" VerticalAlignment="Center"/>
+              <Slider x:Name="MotionSensitivitySlider" Grid.Column="1" Minimum="1" Maximum="100" Value="60" VerticalAlignment="Center"/>
+              <TextBlock x:Name="MotionSensitivityLabel" Grid.Column="2" Text="60" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            </Grid>
+            <WrapPanel>
+              <CheckBox x:Name="ChkTrigMouse" Content="Mouse Activity" Margin="0,0,18,8"/>
+              <CheckBox x:Name="ChkTrigKeyboard" Content="Keyboard Input" Margin="0,0,18,8"/>
+              <CheckBox x:Name="ChkTrigWrongPin" Content="Incorrect PIN" Margin="0,0,18,8"/>
+              <CheckBox x:Name="ChkTrigMotion" Content="Webcam Motion" Margin="0,0,18,8"/>
+              <CheckBox x:Name="ChkTrigUsb" Content="USB Device Change" Margin="0,0,18,8"/>
+              <CheckBox x:Name="ChkTrigPower" Content="AC Power &amp; Lid Events" Margin="0,0,18,8"/>
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Section 4: Storage & Remote Alerts -->
+        <Border Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="20" Margin="0,0,0,16">
+          <StackPanel>
+            <TextBlock Text="STORAGE, RETENTION &amp; REMOTE ALERTS" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentGoldBrush}" Margin="0,0,0,12"/>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Evidence Folder" VerticalAlignment="Center"/>
+              <TextBox x:Name="TxtEvidenceDir" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Padding="8,0" Margin="0,0,10,0"/>
+              <Button Grid.Column="2" Content="Browse" Style="{StaticResource SubtleOutlineButton}" Click="OnBrowseEvidenceDir"/>
+            </Grid>
+            <Grid Margin="0,0,0,14">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="180"/>
+                <ColumnDefinition Width="100"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Retention (days)" VerticalAlignment="Center"/>
+              <TextBox x:Name="TxtRetentionDays" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Padding="6,0"/>
+              <TextBlock Grid.Column="2" Text="Storage Cap (MB)" VerticalAlignment="Center" Margin="18,0,0,0"/>
+              <TextBox x:Name="TxtMaxStorageMb" Grid.Column="3" Height="30" VerticalContentAlignment="Center" Padding="6,0"/>
+            </Grid>
+
+            <CheckBox x:Name="ChkTelegram" Content="Enable Telegram Bot Alerts" Margin="0,0,0,8"/>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="180"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Telegram Bot Token • Chat ID" VerticalAlignment="Center"/>
+              <TextBox x:Name="TxtTelegramToken" Grid.Column="1" Height="30" Margin="0,0,10,0" VerticalContentAlignment="Center" Padding="8,0"/>
+              <TextBox x:Name="TxtTelegramChatId" Grid.Column="2" Height="30" VerticalContentAlignment="Center" Padding="8,0"/>
+            </Grid>
+
+            <CheckBox x:Name="ChkWebhook" Content="Enable HTTPS Webhook Alerts" Margin="0,0,0,8"/>
+            <Grid Margin="0,0,0,12">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="180"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Webhook URL • Bearer Token" VerticalAlignment="Center"/>
+              <TextBox x:Name="TxtWebhookUrl" Grid.Column="1" Height="30" Margin="0,0,10,0" VerticalContentAlignment="Center" Padding="8,0"/>
+              <TextBox x:Name="TxtWebhookToken" Grid.Column="2" Height="30" VerticalContentAlignment="Center" Padding="8,0"/>
+            </Grid>
+            <StackPanel Orientation="Horizontal">
+              <Button Content="Send Test Alert" Style="{StaticResource SubtleOutlineButton}" Click="OnSendTestAlert"/>
+              <TextBlock x:Name="AlertTestResultText" VerticalAlignment="Center" Margin="12,0,0,0" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Section 5: System & Updates -->
+        <Border Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1" Padding="20" Margin="0,0,0,24">
+          <StackPanel>
+            <TextBlock Text="SYSTEM &amp; UPDATES" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentGoldBrush}" Margin="0,0,0,12"/>
+            <WrapPanel Margin="0,0,0,12">
+              <CheckBox x:Name="ChkStartWithWindows" Content="Start with Windows" Margin="0,0,20,8"/>
+              <CheckBox x:Name="ChkMinimizeToTray" Content="Minimize to tray on close" Margin="0,0,20,8"/>
+              <CheckBox x:Name="ChkAutoCheckUpdates" Content="Auto-check for updates" Margin="0,0,20,8"/>
+            </WrapPanel>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="GitHub Repository (Primary)" VerticalAlignment="Center"/>
+              <TextBox x:Name="TxtGitHubRepo" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Padding="8,0"/>
+            </Grid>
+            <Grid Margin="0,0,0,14">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Fallback update.json URL" VerticalAlignment="Center"/>
+              <TextBox x:Name="TxtFallbackUpdateUrl" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Padding="8,0"/>
+            </Grid>
+            <StackPanel Orientation="Horizontal">
+              <Button Content="Check for Updates" Style="{StaticResource SubtleOutlineButton}" Click="OnManualUpdateCheck"/>
+              <TextBlock x:Name="UpdateMetaText" VerticalAlignment="Center" Margin="14,0,0,0" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460">
+  <rect width="1200" height="460" fill="#0D0F12"/>
+  <text x="48" y="52" fill="#D4B886" font-family="Segoe UI, Arial, sans-serif" font-size="14" letter-spacing="4">SYSTEM ARCHITECTURE</text>
+  <text x="48" y="86" fill="#F2EFE9" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600">Modular .NET 8 WPF &amp; Win32 Interop Pipeline</text>
+  <rect x="48" y="116" width="1104" height="84" fill="#15181E" stroke="#D4B886" stroke-width="1.2"/>
+  <text x="72" y="150" fill="#F2EFE9" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600">Presentation Layer (LEHA.Guard.App • WPF)</text>
+  <text x="72" y="178" fill="#8A92A0" font-family="Segoe UI, Arial, sans-serif" font-size="14">Main Dashboard • Multi-Monitor Overlay • Evidence History &amp; Player • Settings • System Tray • Update Dialog</text>
+  <rect x="48" y="224" width="538" height="96" fill="#15181E" stroke="#2A303C" stroke-width="1.2"/>
+  <text x="72" y="258" fill="#D4B886" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Protection Coordinator &amp; Win32 Interop</text>
+  <text x="72" y="286" fill="#8A92A0" font-family="Segoe UI, Arial, sans-serif" font-size="13">PowerCreateRequest • WH_KEYBOARD_LL • WH_MOUSE_LL</text>
+  <text x="72" y="306" fill="#8A92A0" font-family="Segoe UI, Arial, sans-serif" font-size="13">RegisterHotKey • WM_DEVICECHANGE • CredUI Windows Hello</text>
+  <rect x="614" y="224" width="538" height="96" fill="#15181E" stroke="#2A303C" stroke-width="1.2"/>
+  <text x="638" y="258" fill="#D4B886" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Evidence &amp; Motion Engine</text>
+  <text x="638" y="286" fill="#8A92A0" font-family="Segoe UI, Arial, sans-serif" font-size="13">OpenCvSharp4 Burst &amp; MP4 • Region-Masked MotionAnalyzer</text>
+  <text x="638" y="306" fill="#8A92A0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Desktop Screenshot Fallback • Optional NAudio Microphone</text>
+  <rect x="48" y="344" width="1104" height="84" fill="#15181E" stroke="#2A303C" stroke-width="1.2"/>
+  <text x="72" y="378" fill="#F2EFE9" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600">Core Services &amp; Local Persistence (LEHA.Guard.Core)</text>
+  <text x="72" y="406" fill="#8A92A0" font-family="Segoe UI, Arial, sans-serif" font-size="14">SQLite Store (Portable or AppData) • PBKDF2-SHA256 PIN Hasher • Rolling Logs • Telegram &amp; Webhook Alerts • SHA-256 Updater</text>
+</svg>

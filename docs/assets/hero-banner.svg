@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380">
+  <rect width="1280" height="380" fill="#0D0F12"/>
+  <rect x="24" y="24" width="1232" height="332" fill="#15181E" stroke="#2A303C" stroke-width="1.5"/>
+  <line x1="24" y1="24" x2="1256" y2="24" stroke="#D4B886" stroke-width="2" stroke-opacity="0.6"/>
+  <g transform="translate(88, 74) scale(0.45)">
+    <path d="M 256 36 L 432 104 L 432 252 C 432 362 356 440 256 476 C 156 440 80 362 80 252 L 80 104 Z" fill="#0D0F12" stroke="#D4B886" stroke-width="20" stroke-linejoin="miter"/>
+    <path d="M 152 246 Q 256 164 360 246" fill="none" stroke="#D4B886" stroke-width="16" stroke-linecap="square"/>
+    <path d="M 152 246 Q 256 328 360 246" fill="none" stroke="#D4B886" stroke-width="16" stroke-linecap="square"/>
+    <circle cx="256" cy="246" r="46" fill="none" stroke="#D4B886" stroke-width="14"/>
+    <circle cx="256" cy="246" r="18" fill="#D4B886"/>
+    <line x1="256" y1="146" x2="256" y2="188" stroke="#D4B886" stroke-width="16" stroke-linecap="square"/>
+  </g>
+  <text x="364" y="156" fill="#F2EFE9" font-family="Segoe UI, Arial, sans-serif" font-size="60" font-weight="600" letter-spacing="8">LEHA GUARD</text>
+  <text x="366" y="202" fill="#D4B886" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" letter-spacing="4">STAY AWAKE. STAY GUARDED.</text>
+  <text x="366" y="254" fill="#8A92A0" font-family="Segoe UI, Arial, sans-serif" font-size="18">Workstation Keep-Awake • Multi-Monitor Protection Overlay • Silent Intrusion Evidence</text>
+  <rect x="366" y="284" width="176" height="34" fill="#1F242D" stroke="#2A303C" stroke-width="1"/>
+  <text x="454" y="306" text-anchor="middle" fill="#F2EFE9" font-family="Segoe UI, Arial, sans-serif" font-size="13" letter-spacing="1.5">WINDOWS 10 • 11 X64</text>
+  <rect x="556" y="284" width="136" height="34" fill="#1F242D" stroke="#2A303C" stroke-width="1"/>
+  <text x="624" y="306" text-anchor="middle" fill="#D4B886" font-family="Segoe UI, Arial, sans-serif" font-size="13" letter-spacing="1.5">VERSION 1.0.0</text>
+  <rect x="706" y="284" width="164" height="34" fill="#1F242D" stroke="#2A303C" stroke-width="1"/>
+  <text x="788" y="306" text-anchor="middle" fill="#8A92A0" font-family="Segoe UI, Arial, sans-serif" font-size="13" letter-spacing="1.5">APACHE LICENSE 2.0</text>
+</svg>

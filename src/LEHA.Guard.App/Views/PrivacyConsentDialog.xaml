@@ -1,0 +1,44 @@
+<Window x:Class="LEHA.Guard.App.Views.PrivacyConsentDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:LEHA.Guard.App.Controls"
+        Title="LEHA Guard • Privacy &amp; Owner Consent"
+        Width="540" Height="420" WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize" Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+  <Border Padding="28" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+        <controls:BrandShieldMark Width="34" Height="34" Margin="0,0,12,0"/>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="WORKSTATION OWNER PRIVACY NOTICE" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentGoldBrush}"/>
+          <TextBlock Text="LEHA Guard First-Run Confirmation" FontSize="19" FontWeight="SemiBold"/>
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel Grid.Row="1" VerticalAlignment="Top">
+        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="13.5" LineHeight="21" Margin="0,0,0,14">
+          LEHA Guard is engineered strictly to protect your own Windows workstation while long-running workloads stay active.
+          When an unauthorized physical interaction occurs during a protected session, LEHA Guard can capture local webcam photos, video clips, or fallback desktop screenshots and optionally dispatch alerts to your configured Telegram or HTTPS endpoint.
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="13.5" LineHeight="21" Margin="0,0,0,18">
+          All evidence and settings remain local on your machine. LEHA Guard contains zero telemetry, zero advertising, and zero third-party analytics. Windows camera privacy indicators and OS policies are always respected.
+        </TextBlock>
+        <CheckBox x:Name="ConsentCheck" Content="I am the authorized owner of this workstation and consent to local intrusion capture."
+                  Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" Checked="OnConsentChanged" Unchecked="OnConsentChanged"/>
+      </StackPanel>
+
+      <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+        <Button Content="Exit" Style="{StaticResource SubtleOutlineButton}" Margin="0,0,10,0" Click="OnDeclineClick"/>
+        <Button x:Name="AcceptButton" Content="Confirm &amp; Continue" Style="{StaticResource PrimaryGoldButton}"
+                Padding="20,10" IsEnabled="False" Click="OnAcceptClick"/>
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>
