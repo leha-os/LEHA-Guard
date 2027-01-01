@@ -1,0 +1,13 @@
+{
+  "versionCode": 103,
+  "versionName": "1.0.3",
+  "releaseDate": "2026-12-31",
+  "highlights": [
+    "Initial production release of LEHA Guard for Windows 10 and Windows 11 x64.",
+    "One-button Guard Mode, Awake Mode, and Dark Mode keep-awake protection.",
+    "Multi-monitor overlay, PBKDF2-SHA256 PIN unlock, Windows Hello, and silent intrusion evidence."
+  ],
+  "exeUrl": "https://github.com/leha-os/LEHA-Guard/releases/latest/download/LEHA-Guard-Setup.exe",
+  "sha256": "",
+  "forceUpdate": false
+}
