@@ -7,3 +7,7 @@ global using System.Threading.Tasks;
 global using Color = System.Windows.Media.Color;
 global using Brush = System.Windows.Media.Brush;
 global using Application = System.Windows.Application;
+
+global using CaptureMode = LEHA.Guard.Core.Models.CaptureMode;
+
+global using CaptureMode = LEHA.Guard.Core.Models.CaptureMode;
