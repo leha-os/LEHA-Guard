@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260">
+  <rect width="960" height="260" fill="#0D0F12"/>
+  <g transform="translate(48, 28) scale(0.4)">
+    <path d="M 256 36 L 432 104 L 432 252 C 432 362 356 440 256 476 C 156 440 80 362 80 252 L 80 104 Z" fill="#15181E" stroke="#D4B886" stroke-width="20" stroke-linejoin="miter"/>
+    <path d="M 152 246 Q 256 164 360 246" fill="none" stroke="#D4B886" stroke-width="16" stroke-linecap="square"/>
+    <path d="M 152 246 Q 256 328 360 246" fill="none" stroke="#D4B886" stroke-width="16" stroke-linecap="square"/>
+    <circle cx="256" cy="246" r="46" fill="none" stroke="#D4B886" stroke-width="14"/>
+    <circle cx="256" cy="246" r="18" fill="#D4B886"/>
+    <line x1="256" y1="146" x2="256" y2="188" stroke="#D4B886" stroke-width="16" stroke-linecap="square"/>
+  </g>
+  <line x1="292" y1="54" x2="292" y2="206" stroke="#2A303C" stroke-width="2"/>
+  <text x="334" y="132" fill="#F2EFE9" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="600" letter-spacing="9">LEHA GUARD</text>
+  <text x="336" y="182" fill="#D4B886" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" letter-spacing="4">STAY AWAKE. STAY GUARDED.</text>
+</svg>

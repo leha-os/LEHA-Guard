@@ -1,0 +1,46 @@
+<Window x:Class="LEHA.Guard.App.Views.PrivacyConsentDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:LEHA.Guard.App.Controls"
+        Title="LEHA Guard • Privacy &amp; Owner Consent"
+        Width="560" SizeToContent="Height" WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize" Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+  <Border Padding="28" BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <Grid Margin="0,0,0,18">
+        <StackPanel Orientation="Horizontal">
+          <controls:BrandShieldMark Width="34" Height="34" Margin="0,0,12,0"/>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock x:Name="PrivacyTitleText" Text="WORKSTATION OWNER PRIVACY NOTICE" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentGoldBrush}"/>
+            <TextBlock x:Name="PrivacyHeadlineText" Text="LEHA Guard First-Run Confirmation" FontSize="19" FontWeight="SemiBold"/>
+          </StackPanel>
+        </StackPanel>
+        <Button x:Name="LangToggleBtn" Content="EN • VI" Style="{StaticResource SubtleOutlineButton}"
+                HorizontalAlignment="Right" VerticalAlignment="Top" Padding="10,5" Click="OnToggleLanguage"/>
+      </Grid>
+
+      <StackPanel Grid.Row="1" VerticalAlignment="Top">
+        <TextBlock x:Name="Body1Text" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="13.5" LineHeight="21" Margin="0,0,0,14"/>
+        <TextBlock x:Name="Body2Text" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="13.5" LineHeight="21" Margin="0,0,0,18"/>
+        <CheckBox x:Name="ConsentCheck" VerticalContentAlignment="Top"
+                  Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13"
+                  Checked="OnConsentChanged" Unchecked="OnConsentChanged">
+          <TextBlock x:Name="CheckText" TextWrapping="Wrap" Margin="4,-2,0,0"/>
+        </CheckBox>
+      </StackPanel>
+
+      <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+        <Button x:Name="DeclineButton" Content="Exit" Style="{StaticResource SubtleOutlineButton}" Margin="0,0,10,0" Click="OnDeclineClick"/>
+        <Button x:Name="AcceptButton" Content="Confirm &amp; Continue" Style="{StaticResource PrimaryGoldButton}"
+                Padding="20,10" IsEnabled="False" Click="OnAcceptClick"/>
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>
