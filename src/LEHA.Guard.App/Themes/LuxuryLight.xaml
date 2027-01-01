@@ -1,0 +1,13 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="BgPrimaryBrush" Color="#F5F3EE"/>
+  <SolidColorBrush x:Key="BgSurfaceBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="BgElevatedBrush" Color="#ECE8DF"/>
+  <SolidColorBrush x:Key="BorderHairlineBrush" Color="#DCD5C9"/>
+  <SolidColorBrush x:Key="AccentGoldBrush" Color="#9E7E47"/>
+  <SolidColorBrush x:Key="AccentGoldHoverBrush" Color="#B59358"/>
+  <SolidColorBrush x:Key="TextPrimaryBrush" Color="#16191F"/>
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="#5F6775"/>
+  <SolidColorBrush x:Key="StatusSafeBrush" Color="#2D7A53"/>
+  <SolidColorBrush x:Key="StatusAlertBrush" Color="#B34444"/>
+</ResourceDictionary>

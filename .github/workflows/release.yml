@@ -1,0 +1,171 @@
+name: Build and Release LEHA Guard
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Read version metadata
+        id: meta
+        shell: pwsh
+        run: |
+          $v = Get-Content version.json | ConvertFrom-Json
+          echo "versionName=$($v.versionName)" >> $env:GITHUB_OUTPUT
+          echo "versionCode=$($v.versionCode)" >> $env:GITHUB_OUTPUT
+          echo "releaseDate=$($v.releaseDate)" >> $env:GITHUB_OUTPUT
+          $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { "v$($v.versionName)" }
+          echo "tag=$tag" >> $env:GITHUB_OUTPUT
+          if ($tag -ne "v$($v.versionName)") {
+            throw "Git tag ($tag) does not match version.json (v$($v.versionName))."
+          }
+
+      - name: Restore and run unit tests
+        shell: pwsh
+        run: |
+          dotnet restore LEHA.Guard.sln
+          dotnet test tests/LEHA.Guard.Tests/LEHA.Guard.Tests.csproj -c Release --verbosity normal
+
+      - name: Publish LEHA-Guard.exe (win-x64)
+        shell: pwsh
+        run: |
+          dotnet publish src/LEHA.Guard.App/LEHA.Guard.App.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=false `
+            -p:Version=${{ steps.meta.outputs.versionName }} `
+            -p:AssemblyVersion=${{ steps.meta.outputs.versionName }}.0 `
+            -p:FileVersion=${{ steps.meta.outputs.versionName }}.0 `
+            -o dist/publish
+
+      - name: Optional Authenticode signing of application binary
+        shell: pwsh
+        env:
+          SIGN_CERT_BASE64: ${{ secrets.SIGN_CERT_BASE64 }}
+          SIGN_CERT_PASSWORD: ${{ secrets.SIGN_CERT_PASSWORD }}
+        run: |
+          if (-not [string]::IsNullOrWhiteSpace($env:SIGN_CERT_BASE64)) {
+            $pfxPath = Join-Path $env:RUNNER_TEMP "leha-sign.pfx"
+            [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:SIGN_CERT_BASE64))
+            $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Select-Object -Last 1 -ExpandProperty FullName
+            & $signtool sign /fd SHA256 /f $pfxPath /p $env:SIGN_CERT_PASSWORD /tr http://timestamp.digicert.com /td SHA256 "dist/publish/LEHA-Guard.exe"
+            & $signtool verify /pa "dist/publish/LEHA-Guard.exe"
+            Remove-Item $pfxPath -Force
+          } else {
+            Write-Host "No Authenticode signing secret provided. Continuing with unsigned release build."
+          }
+
+      - name: Publish standalone single-file LEHA-Guard.exe (win-x64)
+        shell: pwsh
+        run: |
+          dotnet publish src/LEHA.Guard.App/LEHA.Guard.App.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:Version=${{ steps.meta.outputs.versionName }} `
+            -p:AssemblyVersion=${{ steps.meta.outputs.versionName }}.0 `
+            -p:FileVersion=${{ steps.meta.outputs.versionName }}.0 `
+            -o dist/singlefile
+          New-Item -ItemType Directory -Force -Path dist/release | Out-Null
+          Copy-Item "dist/singlefile/LEHA-Guard.exe" "dist/release/LEHA-Guard.exe" -Force
+
+      - name: Build Inno Setup installer (LEHA-Guard-Setup.exe)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y }
+          & $iscc "/DMyAppVersion=${{ steps.meta.outputs.versionName }}" installer/LEHA-Guard.iss
+
+      - name: Optional Authenticode signing of Setup EXE
+        shell: pwsh
+        env:
+          SIGN_CERT_BASE64: ${{ secrets.SIGN_CERT_BASE64 }}
+          SIGN_CERT_PASSWORD: ${{ secrets.SIGN_CERT_PASSWORD }}
+        run: |
+          if (-not [string]::IsNullOrWhiteSpace($env:SIGN_CERT_BASE64)) {
+            $pfxPath = Join-Path $env:RUNNER_TEMP "leha-sign.pfx"
+            [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:SIGN_CERT_BASE64))
+            $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Select-Object -Last 1 -ExpandProperty FullName
+            & $signtool sign /fd SHA256 /f $pfxPath /p $env:SIGN_CERT_PASSWORD /tr http://timestamp.digicert.com /td SHA256 "dist/installer/LEHA-Guard-Setup.exe"
+            & $signtool verify /pa "dist/installer/LEHA-Guard-Setup.exe"
+            Remove-Item $pfxPath -Force
+          }
+
+      - name: Verify EXE version metadata, build portable ZIP, source ZIP, update.json, and SHA256SUMS
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.meta.outputs.versionName }}"
+          $vCode = [int]"${{ steps.meta.outputs.versionCode }}"
+          $relDate = "${{ steps.meta.outputs.releaseDate }}"
+
+          $appVer = (Get-Item "dist/publish/LEHA-Guard.exe").VersionInfo.FileVersion
+          $setupVer = (Get-Item "dist/installer/LEHA-Guard-Setup.exe").VersionInfo.FileVersion
+          if (-not $appVer.StartsWith($ver)) { throw "App EXE version mismatch: $appVer vs $ver" }
+          if (-not $setupVer.StartsWith($ver)) { throw "Setup EXE version mismatch: $setupVer vs $ver" }
+
+          New-Item -ItemType Directory -Force -Path dist/release | Out-Null
+          Copy-Item "dist/installer/LEHA-Guard-Setup.exe" "dist/release/LEHA-Guard-Setup.exe"
+
+          # Portable package includes portable.txt marker beside executable
+          New-Item -ItemType Directory -Force -Path dist/portable | Out-Null
+          Copy-Item "dist/publish/*" "dist/portable/" -Recurse
+          "Portable mode enabled." | Out-File -FilePath "dist/portable/portable.txt" -Encoding ascii
+          Compress-Archive -Path "dist/portable/*" -DestinationPath "dist/release/LEHA-Guard-v$ver-Portable-x64.zip" -Force
+
+          # Source archive from tracked git files
+          git archive --format=zip --output="dist/release/LEHA-Guard-v$ver-Source.zip" HEAD
+
+          $setupHash = (Get-FileHash "dist/release/LEHA-Guard-Setup.exe" -Algorithm SHA256).Hash.ToLowerInvariant()
+          $portHash = (Get-FileHash "dist/release/LEHA-Guard-v$ver-Portable-x64.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
+          $srcHash = (Get-FileHash "dist/release/LEHA-Guard-v$ver-Source.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
+
+          @(
+            "$setupHash  LEHA-Guard-Setup.exe",
+            "$portHash  LEHA-Guard-v$ver-Portable-x64.zip",
+            "$srcHash  LEHA-Guard-v$ver-Source.zip"
+          ) | Out-File -FilePath "dist/release/SHA256SUMS.txt" -Encoding ascii
+
+          $manifest = @{
+            versionCode = $vCode
+            versionName = $ver
+            releaseDate = $relDate
+            highlights  = @("Release v$ver of LEHA Guard for Windows 10 and Windows 11 x64.")
+            exeUrl      = "https://github.com/${{ github.repository }}/releases/download/v$ver/LEHA-Guard-Setup.exe"
+            sha256      = $setupHash
+            forceUpdate = $false
+          }
+          $manifest | ConvertTo-Json -Depth 4 | Out-File -FilePath "dist/release/update.json" -Encoding utf8
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: LEHA-Guard-v${{ steps.meta.outputs.versionName }}
+          path: dist/release/*
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $title = "LEHA Guard $tag"
+          $exists = gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag dist/release/* --clobber
+          } else {
+            gh release create $tag dist/release/* --title $title --notes-file CHANGELOG.md --latest
+          }
