@@ -1,5 +1,4 @@
-using Application = System.Windows.Application;
-using LEHA.Guard.App.Native;
+﻿using LEHA.Guard.App.Native;
 using LEHA.Guard.App.Views;
 using LEHA.Guard.Core.Models;
 using LEHA.Guard.Core.Security;
@@ -210,7 +209,7 @@ public sealed class ProtectionCoordinator : IDisposable
             _isArmed = true;
             Application.Current.Dispatcher.Invoke(() =>
             {
-                foreach (var ov in _overlays) ov.UpdateGraceStatus("Protected • Workloads Active");
+                foreach (var ov in _overlays) ov.UpdateGraceStatus("Protected â€¢ Workloads Active");
             });
 
             if (turnOffDisplay)
@@ -410,3 +409,4 @@ public sealed class ProtectionCoordinator : IDisposable
         _camera.Dispose();
     }
 }
+
