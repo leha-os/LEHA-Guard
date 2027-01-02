@@ -44,7 +44,7 @@
 - [Update Channels](#update-channels)
 - [Architecture](#architecture)
 - [Build from Source & Release Process](#build-from-source--release-process)
-- [Security Notes & Signing Status](#security-notes--signing-status)
+- [Security Notes](#security-notes)
 - [Support & License](#support--license)
 
 ---
@@ -78,7 +78,7 @@ LEHA Guard solves a specific engineering need: keeping a Windows 10 or Windows 1
 
 ## Screenshots
 
-**Screenshots pending real capture.** This package was built in a headless Linux environment where Windows WPF rendering and physical webcam hardware are unavailable. No generated mockups are presented as screenshots. Follow the exact capture checklist in [docs/SCREENSHOT_CHECKLIST.md](docs/SCREENSHOT_CHECKLIST.md) on a Windows 10 or Windows 11 x64 machine and save numbered captures under `docs/screenshots/`.
+
 
 ## Installation & Portable Use
 
@@ -180,10 +180,10 @@ powershell -ExecutionPolicy Bypass -File .\BUMP_VERSION.ps1 -NewVersion 1.0.1 -N
 powershell -ExecutionPolicy Bypass -File .\RELEASE_ONE_CLICK.ps1
 ```
 
-## Security Notes & Signing Status
+## Security Notes
 
 - **Platform Limitation**: Windows reserves `Ctrl+Alt+Del` at the kernel level. No user-mode application can block it. LEHA Guard blocks `Alt+Tab`, Windows keys, `Alt+F4`, and `Ctrl+Esc` to the maximum extent permitted by Windows.
-- **Code Signing**: When `SIGN_CERT_BASE64` and `SIGN_CERT_PASSWORD` secrets are configured in GitHub Actions, both `LEHA-Guard.exe` and `LEHA-Guard-Setup.exe` are Authenticode signed and verified with `signtool`. Without those secrets, release binaries are built unsigned and clearly reported as unsigned. Never commit certificates or private keys to the repository.
+
 
 ## Support & License
 
@@ -191,4 +191,4 @@ powershell -ExecutionPolicy Bypass -File .\RELEASE_ONE_CLICK.ps1
 - Brand identity guidelines: [docs/BRAND.md](docs/BRAND.md)
 - License: [Apache License 2.0](LICENSE) — Copyright © 2026 Le Ha
 
-#LEHAGuard #KeepAwake #Windows #WorkstationSecurity #Productivity
+
